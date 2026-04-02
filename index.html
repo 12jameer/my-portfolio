@@ -3,22 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jameer Ahamed | EEE & Software Engineer</title>
+<title>Jameer Ahamed | EEE Student & Java Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #080c14;
-    --bg2: #0d1220;
-    --bg3: #111827;
-    --blue: #3b82f6;
-    --blue-bright: #60a5fa;
-    --blue-dim: #1d4ed8;
-    --cyan: #06b6d4;
-    --white: #f1f5f9;
-    --muted: #64748b;
-    --border: rgba(59,130,246,0.15);
-    --glow: rgba(59,130,246,0.25);
+    /* ── NEW TRUE DARK THEME ── */
+    --bg: #050505;
+    --bg2: #0a0a0a;
+    --bg3: #121212;
+    --accent-primary: #00e5ff; /* Cyan */
+    --accent-secondary: #2979ff; /* Deep Blue */
+    --white: #ffffff;
+    --text-main: #e5e5e5;
+    --muted: #8a8a8a;
+    --border: rgba(0, 229, 255, 0.15);
+    --border-hover: rgba(0, 229, 255, 0.4);
+    --glow: rgba(0, 229, 255, 0.25);
   }
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -27,7 +28,7 @@
 
   body {
     background: var(--bg);
-    color: var(--white);
+    color: var(--text-main);
     font-family: 'DM Sans', sans-serif;
     font-weight: 300;
     line-height: 1.7;
@@ -38,8 +39,8 @@
   body::before {
     content: '';
     position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none; z-index: 0; opacity: 0.6;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.8;
   }
 
   /* ── NAV ── */
@@ -48,16 +49,19 @@
     padding: 1.2rem 2rem;
     display: flex; align-items: center; justify-content: space-between;
     backdrop-filter: blur(20px);
-    background: rgba(8,12,20,0.85);
+    background: rgba(5, 5, 5, 0.85);
     border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
   }
 
   .nav-logo {
     font-family: 'Space Mono', monospace;
-    font-size: 1.1rem;
-    color: var(--blue-bright);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-primary);
     letter-spacing: 0.05em;
     text-decoration: none;
+    text-shadow: 0 0 10px rgba(0,229,255,0.3);
   }
 
   .nav-links { display: flex; gap: 2rem; list-style: none; }
@@ -67,20 +71,20 @@
     font-size: 0.85rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    transition: color 0.3s;
-    font-weight: 400;
+    transition: color 0.3s ease;
+    font-weight: 500;
   }
-  .nav-links a:hover { color: var(--blue-bright); }
+  .nav-links a:hover { color: var(--accent-primary); }
 
   .nav-cta {
     background: transparent;
-    border: 1px solid var(--blue);
-    color: var(--blue-bright) !important;
-    padding: 0.4rem 1rem;
+    border: 1px solid var(--accent-secondary);
+    color: var(--accent-primary) !important;
+    padding: 0.4rem 1.2rem;
     border-radius: 4px;
-    transition: background 0.3s, box-shadow 0.3s !important;
+    transition: all 0.3s ease !important;
   }
-  .nav-cta:hover { background: rgba(59,130,246,0.1) !important; box-shadow: 0 0 16px var(--glow); }
+  .nav-cta:hover { background: rgba(41, 121, 255, 0.1) !important; box-shadow: 0 0 15px var(--glow); border-color: var(--accent-primary); }
 
   /* ── HAMBURGER ── */
   .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
@@ -91,7 +95,7 @@
 
   .mobile-menu {
     display: none; position: fixed; top: 65px; left: 0; right: 0;
-    background: rgba(8,12,20,0.97); backdrop-filter: blur(20px);
+    background: rgba(5, 5, 5, 0.97); backdrop-filter: blur(20px);
     padding: 2rem; flex-direction: column; gap: 1.5rem; z-index: 99;
     border-bottom: 1px solid var(--border);
   }
@@ -112,121 +116,127 @@
   .hero-grid-bg {
     position: absolute; inset: 0;
     background-image:
-      linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
   }
 
   .hero-glow {
     position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
     width: 600px; height: 400px;
-    background: radial-gradient(ellipse, rgba(59,130,246,0.12) 0%, transparent 70%);
+    background: radial-gradient(ellipse, rgba(41,121,255,0.15) 0%, transparent 70%);
     pointer-events: none;
   }
 
-  .hero-content { max-width: 900px; margin: 0 auto; }
+  .hero-content { max-width: 900px; margin: 0 auto; position: relative; z-index: 2; }
 
   .hero-label {
     display: inline-flex; align-items: center; gap: 0.6rem;
     font-family: 'Space Mono', monospace;
     font-size: 0.78rem;
-    color: var(--cyan);
+    color: var(--accent-primary);
     letter-spacing: 0.15em;
     text-transform: uppercase;
     margin-bottom: 1.5rem;
-    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+    opacity: 0; animation: fadeUp 0.8s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
   .hero-label::before {
     content: '';
-    width: 30px; height: 1px; background: var(--cyan);
+    width: 30px; height: 1px; background: var(--accent-primary);
   }
 
   h1 {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-size: clamp(3.5rem, 8vw, 7rem);
     font-weight: 800;
     line-height: 1.0;
     letter-spacing: -0.02em;
-    margin-bottom: 1.5rem;
-    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+    margin-bottom: 0.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  h1 .name-blue { color: var(--blue-bright); }
+  h1 .name-blue { color: var(--white); }
   h1 .name-outline {
-    -webkit-text-stroke: 1px rgba(96,165,250,0.5);
+    -webkit-text-stroke: 1px var(--muted);
     color: transparent;
+    transition: all 0.5s ease;
+  }
+  h1:hover .name-outline {
+    -webkit-text-stroke: 1px var(--accent-primary);
+    text-shadow: 0 0 20px rgba(0,229,255,0.2);
   }
 
-  .hero-tagline {
-    font-size: clamp(1rem, 2.5vw, 1.2rem);
-    color: var(--muted);
-    max-width: 560px;
-    margin-bottom: 2.5rem;
-    opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
-    font-style: italic;
+  .hero-headline {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.8s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
-
-  .hero-tagline span { color: var(--blue-bright); font-style: normal; font-weight: 500; }
+  .hero-headline span { color: var(--accent-primary); margin: 0 0.5rem; }
 
   .hero-intro {
-    font-size: 1rem;
-    color: #94a3b8;
-    max-width: 540px;
-    margin-bottom: 3rem;
-    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     line-height: 1.8;
+  }
+
+  .social-profiles {
+    display: flex; gap: 1.2rem; margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.8s 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .social-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.3s ease;
+  }
+  .social-icon:hover {
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,229,255,0.1);
   }
 
   .hero-buttons {
     display: flex; gap: 1rem; flex-wrap: wrap;
-    opacity: 0; animation: fadeUp 0.8s 1s forwards;
+    opacity: 0; animation: fadeUp 0.8s 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .btn-primary {
-    background: var(--blue);
-    color: white; border: none;
+    background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+    color: var(--bg); border: none;
     padding: 0.85rem 2rem;
     border-radius: 6px;
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem; font-weight: 500;
+    font-size: 0.95rem; font-weight: 600;
     cursor: pointer; text-decoration: none;
     display: inline-flex; align-items: center; gap: 0.5rem;
-    transition: all 0.3s;
-    box-shadow: 0 0 30px rgba(59,130,246,0.3);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0,229,255,0.2);
   }
-  .btn-primary:hover { background: var(--blue-bright); transform: translateY(-2px); box-shadow: 0 8px 40px rgba(59,130,246,0.5); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,229,255,0.4); }
 
   .btn-secondary {
     background: transparent;
-    color: var(--white); border: 1px solid var(--border);
+    color: var(--white); border: 1px solid var(--muted);
     padding: 0.85rem 2rem;
     border-radius: 6px;
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem; font-weight: 400;
+    font-size: 0.95rem; font-weight: 500;
     cursor: pointer; text-decoration: none;
     display: inline-flex; align-items: center; gap: 0.5rem;
-    transition: all 0.3s;
+    transition: all 0.3s ease;
   }
-  .btn-secondary:hover { border-color: var(--blue); color: var(--blue-bright); background: rgba(59,130,246,0.05); }
-
-  .hero-stats {
-    position: absolute; right: 4rem; bottom: 4rem;
-    display: flex; flex-direction: column; gap: 1.5rem;
-    opacity: 0; animation: fadeRight 0.8s 1.2s forwards;
-  }
-
-  .stat { text-align: right; }
-  .stat-num {
-    font-family: 'Syne', sans-serif;
-    font-size: 2.2rem; font-weight: 800;
-    color: var(--blue-bright);
-    line-height: 1;
-  }
-  .stat-label {
-    font-size: 0.7rem; color: var(--muted);
-    text-transform: uppercase; letter-spacing: 0.1em;
-  }
+  .btn-secondary:hover { border-color: var(--accent-primary); color: var(--accent-primary); background: rgba(0,229,255,0.05); }
 
   /* ── ABOUT ── */
   #about { padding: 7rem 2rem; background: var(--bg2); }
@@ -235,7 +245,7 @@
 
   .section-tag {
     font-family: 'Space Mono', monospace;
-    font-size: 0.75rem; color: var(--cyan);
+    font-size: 0.75rem; color: var(--accent-primary);
     letter-spacing: 0.2em; text-transform: uppercase;
     margin-bottom: 1rem;
     display: flex; align-items: center; gap: 0.8rem;
@@ -252,314 +262,266 @@
 
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
 
-  .about-text p { color: #94a3b8; margin-bottom: 1.2rem; font-size: 0.98rem; line-height: 1.85; }
+  .about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 1rem; line-height: 1.85; }
   .about-text p strong { color: var(--white); font-weight: 500; }
 
-  .about-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .about-cards { display: flex; flex-direction: column; gap: 1.2rem; }
 
   .about-card {
     background: var(--bg3);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.4rem 1.6rem;
-    display: flex; align-items: flex-start; gap: 1rem;
-    transition: border-color 0.3s, transform 0.3s;
+    border-radius: 12px;
+    padding: 1.5rem 1.8rem;
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .about-card:hover { border-color: var(--blue); transform: translateX(6px); }
+  .about-card:hover { border-color: var(--accent-primary); transform: translateX(8px); background: rgba(0,229,255,0.02); }
 
   .about-card-icon {
-    width: 42px; height: 42px;
-    background: rgba(59,130,246,0.1);
-    border-radius: 8px;
+    width: 45px; height: 45px;
+    background: rgba(0,229,255,0.08);
+    border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem; flex-shrink: 0;
+    color: var(--accent-primary);
+    flex-shrink: 0;
   }
 
-  .about-card h4 { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
-  .about-card p { color: var(--muted); font-size: 0.82rem; margin: 0; }
+  .about-card h4 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--white); }
+  .about-card p { color: var(--muted); font-size: 0.85rem; margin: 0; }
 
   /* ── SKILLS ── */
   #skills { padding: 7rem 2rem; }
 
-  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
 
   .skill-category {
     background: var(--bg2);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 2rem;
-    transition: border-color 0.3s, box-shadow 0.3s;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    transition: all 0.4s ease;
     position: relative; overflow: hidden;
   }
   .skill-category::before {
     content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary));
     transform: scaleX(0); transform-origin: left;
-    transition: transform 0.4s;
+    transition: transform 0.5s ease;
   }
   .skill-category:hover::before { transform: scaleX(1); }
-  .skill-category:hover { border-color: rgba(59,130,246,0.3); box-shadow: 0 8px 40px rgba(59,130,246,0.08); }
+  .skill-category:hover { border-color: var(--border-hover); transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.5); }
+
+  .skill-category-icon { margin-bottom: 1.5rem; color: var(--accent-primary); }
 
   .skill-category h3 {
     font-family: 'Syne', sans-serif;
-    font-size: 1rem; font-weight: 700;
-    margin-bottom: 1.5rem;
-    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 1.5rem; color: var(--white);
   }
 
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .skill-tag {
-    background: rgba(59,130,246,0.08);
-    border: 1px solid rgba(59,130,246,0.2);
-    color: var(--blue-bright);
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-main);
     font-family: 'Space Mono', monospace;
-    font-size: 0.72rem;
-    padding: 0.3rem 0.7rem;
-    border-radius: 4px;
-    transition: background 0.3s;
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
   }
-  .skill-tag:hover { background: rgba(59,130,246,0.18); }
+  .skill-tag:hover { background: rgba(0,229,255,0.1); border-color: var(--accent-primary); color: var(--accent-primary); }
 
-  .skill-bar-item { margin-bottom: 1rem; }
-  .skill-bar-label { display: flex; justify-content: space-between; font-size: 0.82rem; color: #94a3b8; margin-bottom: 0.4rem; }
-  .skill-bar-track { height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
-  .skill-bar-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: 2px; width: 0; transition: width 1.5s cubic-bezier(0.4,0,0.2,1); }
+  .skill-bar-item { margin-bottom: 1.2rem; }
+  .skill-bar-label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .skill-bar-track { height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary)); border-radius: 3px; width: 0; transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
 
   /* ── PROJECTS ── */
   #projects { padding: 7rem 2rem; background: var(--bg2); }
 
   .projects-tabs {
-    display: flex; gap: 0.5rem; margin-bottom: 3rem;
-    background: var(--bg3); border-radius: 8px; padding: 0.4rem; width: fit-content;
+    display: flex; gap: 0.5rem; margin-bottom: 3.5rem;
+    background: var(--bg3); border-radius: 8px; padding: 0.5rem; width: fit-content;
   }
 
   .tab-btn {
-    padding: 0.6rem 1.4rem;
+    padding: 0.7rem 1.6rem;
     border: none; border-radius: 6px;
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.88rem; cursor: pointer;
+    font-size: 0.9rem; cursor: pointer;
     background: transparent; color: var(--muted);
-    transition: all 0.3s;
+    transition: all 0.3s ease;
     font-weight: 500;
   }
-  .tab-btn.active { background: var(--blue); color: white; }
-  .tab-btn:hover:not(.active) { color: var(--white); }
+  .tab-btn.active { background: var(--border); color: var(--accent-primary); }
+  .tab-btn:hover:not(.active) { color: var(--white); background: rgba(255,255,255,0.05); }
 
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem; }
 
   .project-card {
     background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.8rem;
-    transition: all 0.35s;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.4s ease;
     position: relative; overflow: hidden;
     display: none;
   }
-  .project-card.active { display: block; }
+  .project-card.active { display: block; animation: fadeIn 0.6s ease forwards; }
   .project-card::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(59,130,246,0.06), transparent 60%);
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0,229,255,0.08), transparent 60%);
     pointer-events: none; opacity: 0; transition: opacity 0.3s;
   }
   .project-card:hover::after { opacity: 1; }
-  .project-card:hover { border-color: rgba(59,130,246,0.4); transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,0,0,0.4); }
+  .project-card:hover { border-color: var(--border-hover); transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
 
   .project-type {
     font-family: 'Space Mono', monospace;
-    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
-    padding: 0.25rem 0.6rem; border-radius: 3px; margin-bottom: 1.2rem;
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem; border-radius: 4px; margin-bottom: 1.5rem;
     display: inline-block;
   }
-  .type-core { background: rgba(6,182,212,0.1); color: var(--cyan); border: 1px solid rgba(6,182,212,0.2); }
-  .type-software { background: rgba(59,130,246,0.1); color: var(--blue-bright); border: 1px solid rgba(59,130,246,0.2); }
+  .type-core { background: rgba(0,229,255,0.1); color: var(--accent-primary); border: 1px solid rgba(0,229,255,0.2); }
+  .type-software { background: rgba(41,121,255,0.1); color: #60a5fa; border: 1px solid rgba(41,121,255,0.2); }
 
   .project-card h3 {
     font-family: 'Syne', sans-serif;
-    font-size: 1.1rem; font-weight: 700;
-    margin-bottom: 0.8rem; line-height: 1.3;
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 1rem; line-height: 1.4; color: var(--white);
   }
 
-  .project-card p { color: #94a3b8; font-size: 0.88rem; margin-bottom: 1.2rem; line-height: 1.7; }
+  .project-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.7; }
 
   .project-impact {
-    background: rgba(59,130,246,0.06);
-    border-left: 2px solid var(--blue);
-    padding: 0.6rem 0.8rem;
-    font-size: 0.8rem; color: #94a3b8;
-    margin-bottom: 1.2rem; border-radius: 0 4px 4px 0;
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--accent-primary);
+    padding: 0.8rem 1rem;
+    font-size: 0.85rem; color: var(--muted);
+    margin-bottom: 1.5rem; border-radius: 0 6px 6px 0;
   }
-  .project-impact strong { color: var(--blue-bright); }
+  .project-impact strong { color: var(--white); }
 
-  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
   .tech-tag {
     font-family: 'Space Mono', monospace;
-    font-size: 0.68rem; color: var(--muted);
-    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-    padding: 0.2rem 0.5rem; border-radius: 3px;
+    font-size: 0.7rem; color: var(--muted);
+    background: transparent; border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.25rem 0.6rem; border-radius: 4px;
   }
 
-  .project-links { display: flex; gap: 0.8rem; }
+  .project-links { display: flex; gap: 1rem; }
   .project-link {
-    font-size: 0.8rem; color: var(--muted);
-    text-decoration: none; display: flex; align-items: center; gap: 0.3rem;
-    transition: color 0.3s;
+    font-size: 0.85rem; color: var(--text-main); font-weight: 500;
+    text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
+    transition: color 0.3s ease;
   }
-  .project-link:hover { color: var(--blue-bright); }
-  .project-link svg { width: 14px; height: 14px; }
-
-  /* ── RESUME ── */
-  #resume { padding: 6rem 2rem; text-align: center; }
-
-  .resume-box {
-    max-width: 640px; margin: 0 auto;
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 3.5rem 3rem;
-    position: relative; overflow: hidden;
-  }
-  .resume-box::before {
-    content: '';
-    position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
-    width: 300px; height: 200px;
-    background: radial-gradient(ellipse, rgba(59,130,246,0.15), transparent 70%);
-    pointer-events: none;
-  }
-
-  .resume-icon { font-size: 3rem; margin-bottom: 1.5rem; display: block; }
-  .resume-box h2 { margin-bottom: 1rem; font-size: 2rem; }
-  .resume-box p { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
-
-  .resume-meta {
-    display: flex; justify-content: center; gap: 2rem; margin-bottom: 2.5rem;
-    flex-wrap: wrap;
-  }
-  .resume-meta-item { text-align: center; }
-  .resume-meta-item .meta-val { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--blue-bright); }
-  .resume-meta-item .meta-key { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .project-link:hover { color: var(--accent-primary); }
+  .project-link svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
+  .project-link:hover svg { transform: translateX(3px); }
 
   /* ── CONTACT ── */
-  #contact { padding: 7rem 2rem; background: var(--bg2); }
+  #contact { padding: 7rem 2rem; background: var(--bg); }
 
   .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
 
-  .contact-left h2 { margin-bottom: 1rem; }
-  .contact-left p { color: var(--muted); font-size: 0.95rem; margin-bottom: 2.5rem; line-height: 1.8; }
+  .contact-left p { color: var(--muted); font-size: 1rem; margin-bottom: 2.5rem; line-height: 1.8; }
 
-  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1.2rem; }
   .contact-link {
-    display: flex; align-items: center; gap: 1rem;
-    padding: 1rem 1.2rem;
-    background: var(--bg3); border: 1px solid var(--border);
-    border-radius: 10px; text-decoration: none;
-    color: var(--white); transition: all 0.3s;
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    background: var(--bg3); border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px; text-decoration: none;
+    color: var(--white); transition: all 0.3s ease;
   }
-  .contact-link:hover { border-color: var(--blue); color: var(--blue-bright); transform: translateX(4px); }
+  .contact-link:hover { border-color: var(--border-hover); background: rgba(0,229,255,0.02); transform: translateX(6px); }
   .contact-link-icon {
-    width: 38px; height: 38px; border-radius: 8px;
-    background: rgba(59,130,246,0.1);
+    width: 42px; height: 42px; border-radius: 10px;
+    background: rgba(0,229,255,0.08); color: var(--accent-primary);
     display: flex; align-items: center; justify-content: center;
-    font-size: 1rem; flex-shrink: 0;
+    flex-shrink: 0;
   }
-  .contact-link-text { font-size: 0.88rem; }
-  .contact-link-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .contact-link-text { font-size: 0.95rem; font-weight: 500; }
+  .contact-link-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.2rem; }
 
-  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
-
-  .form-group label {
-    display: block; font-size: 0.78rem; color: var(--muted);
-    text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;
+  .coding-profiles {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
   }
-  .form-group input, .form-group textarea {
-    width: 100%; background: var(--bg3); border: 1px solid var(--border);
-    border-radius: 8px; padding: 0.85rem 1rem;
-    color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
-    outline: none; transition: border-color 0.3s;
-    resize: vertical;
+  .coding-profiles h4 { font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; margin-bottom: 1rem; }
+  .coding-badges { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .coding-badge {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 1.2rem; border-radius: 8px;
+    background: var(--bg3); border: 1px solid rgba(255,255,255,0.05);
+    text-decoration: none; color: var(--text-main); font-size: 0.85rem; font-weight: 500;
+    transition: all 0.3s ease;
   }
-  .form-group input:focus, .form-group textarea:focus { border-color: var(--blue); }
-  .form-group textarea { min-height: 130px; }
-
-  .form-submit {
-    background: var(--blue); color: white; border: none;
-    padding: 0.9rem 2rem; border-radius: 8px;
-    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
-    cursor: pointer; transition: all 0.3s; align-self: flex-start;
-  }
-  .form-submit:hover { background: var(--blue-bright); box-shadow: 0 6px 30px rgba(59,130,246,0.4); }
+  .coding-badge:hover { border-color: var(--accent-primary); color: var(--accent-primary); transform: translateY(-3px); }
 
   /* ── FOOTER ── */
   footer {
-    padding: 2.5rem 2rem;
-    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
     display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 1rem;
+    flex-wrap: wrap; gap: 1rem; background: var(--bg2);
   }
-  footer p { color: var(--muted); font-size: 0.82rem; }
-  .footer-logo { font-family: 'Space Mono', monospace; font-size: 0.9rem; color: var(--blue-bright); }
+  footer p { color: var(--muted); font-size: 0.85rem; }
+  .footer-logo { font-family: 'Space Mono', monospace; font-size: 1rem; color: var(--accent-primary); font-weight: 700; }
 
   /* ── ANIMATIONS ── */
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
+    from { opacity: 0; transform: translateY(40px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  @keyframes fadeRight {
-    from { opacity: 0; transform: translateX(30px); }
-    to { opacity: 1; transform: translateX(0); }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   .reveal {
-    opacity: 0; transform: translateY(24px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
+  /* SCROLL DELAYS FOR GRID ITEMS */
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+
   /* ── SCROLLBAR ── */
-  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--blue-dim); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb { background: #222; border-radius: 4px; border: 2px solid var(--bg); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent-secondary); }
 
   /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
     .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
     .skills-grid { grid-template-columns: 1fr; }
-    .hero-stats { display: none; }
     .nav-links { display: none; }
     .hamburger { display: flex; }
   }
-
   @media (max-width: 640px) {
-    h1 { font-size: 2.8rem; }
+    h1 { font-size: 3rem; }
     .projects-grid { grid-template-columns: 1fr; }
-    .resume-box { padding: 2.5rem 1.5rem; }
-    .resume-meta { gap: 1rem; }
     .contact-grid { gap: 2rem; }
-  }
-
-  /* ── CURSOR GLOW ── */
-  .cursor-glow {
-    position: fixed; width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(59,130,246,0.06), transparent 70%);
-    pointer-events: none; z-index: 0;
-    transform: translate(-50%, -50%);
-    transition: left 0.1s, top 0.1s;
   }
 </style>
 </head>
 <body>
 
-<div class="cursor-glow" id="cursorGlow"></div>
-
-<nav>
+<nav id="navbar">
   <a href="#hero" class="nav-logo">&lt;JA /&gt;</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#resume">Resume</a></li>
     <li><a href="#contact" class="nav-cta">Contact</a></li>
   </ul>
   <div class="hamburger" id="hamburger" onclick="toggleMenu()">
@@ -571,7 +533,6 @@
   <a href="#about" onclick="closeMenu()">About</a>
   <a href="#skills" onclick="closeMenu()">Skills</a>
   <a href="#projects" onclick="closeMenu()">Projects</a>
-  <a href="#resume" onclick="closeMenu()">Resume</a>
   <a href="#contact" onclick="closeMenu()">Contact</a>
 </div>
 
@@ -584,78 +545,69 @@
       <span class="name-blue">Jameer</span><br>
       <span class="name-outline">Ahamed</span>
     </h1>
-    <p class="hero-tagline">
-      <span>Bridging Electrical Engineering and Software Innovation</span>
-    </p>
+    
+    <div class="hero-headline">EEE Student <span>|</span> Java Developer</div>
+    
     <p class="hero-intro">
-      3rd-year B.E. EEE student with a dual focus on <strong style="color:#f1f5f9">Core Electrical systems</strong> and <strong style="color:#f1f5f9">Software development</strong>. 
-      I design power systems and write production-quality Java — because tomorrow's engineers do both.
+      3rd-year B.E. student with a dual focus on <strong>Core Electrical systems</strong> and <strong>Software engineering</strong>. 
+      I design power logic and write production-quality code — because tomorrow's engineers do both.
     </p>
+
+    <div class="social-profiles">
+      <a href="https://github.com/12jameer" target="_blank" class="social-icon" title="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/jameer-ahamed-s/" target="_blank" class="social-icon" title="LinkedIn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="https://leetcode.com/u/12jameer/" target="_blank" class="social-icon" title="LeetCode">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.939 5.939 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.956-.207a1.384 1.384 0 0 0-.207-1.953l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+      </a>
+      <a href="https://www.hackerrank.com/profile/12jameer" target="_blank" class="social-icon" title="HackerRank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 1 0 12 12A12.013 12.013 0 0 0 12 0zm5.18 16.59-1.91 1.95h-6.54l-1.91-1.95V7.41l1.9-1.95h6.55l1.91 1.95v9.18zm-2.82-4.59h-4.72V9.18h4.72v2.82z"/></svg>
+      </a>
+    </div>
+
     <div class="hero-buttons">
       <a href="#projects" class="btn-primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 13l10 10L22 3"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="8 4 17 12 8 20"/></svg>
         View Projects
       </a>
       <a href="#contact" class="btn-secondary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2-2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2-2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         Get in Touch
       </a>
-    </div>
-  </div>
-
-  <div class="hero-stats">
-    <div class="stat">
-      <div class="stat-num">4</div>
-      <div class="stat-label">Projects Built</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">2</div>
-      <div class="stat-label">Engineering Domains</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">3rd</div>
-      <div class="stat-label">Year EEE</div>
     </div>
   </div>
 </section>
 
 <section id="about">
   <div class="container">
-    <div class="section-tag">Who I Am</div>
+    <div class="section-tag reveal">Who I Am</div>
     <div class="about-grid">
-      <div class="about-text reveal">
-        <h2>An Engineer Who<br><span style="color:var(--blue-bright)">Codes and Wires.</span></h2>
-        <p>I'm Jameer Ahamed, a <strong>B.E. Electrical and Electronics Engineering</strong> student in my 3rd year, driven by a rare dual passion: the physics of power systems and the logic of software algorithms.</p>
+      <div class="about-text reveal delay-1">
+        <h2>An Engineer Who<br><span style="color:var(--accent-primary)">Codes & Wires.</span></h2>
+        <p>I'm Jameer Ahamed, a <strong>B.E. Electrical and Electronics Engineering</strong> student driven by a rare dual passion: the physics of power systems and the logic of software algorithms.</p>
         <p>On the <strong>hardware side</strong>, I analyze circuits, design protection systems, and simulate electrical machines. On the <strong>software side</strong>, I solve algorithmic problems in Java and build data-structure-driven applications.</p>
-        <p>I thrive at the intersection of disciplines — building intelligent systems where embedded logic meets electrical infrastructure. My goal is to contribute to roles in <strong>core electrical engineering</strong>, <strong>power technology</strong>, or <strong>software development</strong>, wherever I can create the most impact.</p>
+        <p>I thrive at the intersection of disciplines — building intelligent systems where embedded logic meets electrical infrastructure. My goal is to contribute to roles in <strong>core electrical engineering</strong>, <strong>power technology</strong>, or <strong>software development</strong>.</p>
       </div>
-      <div class="about-cards reveal">
+      <div class="about-cards reveal delay-2">
         <div class="about-card">
-          <div class="about-card-icon">⚡</div>
+          <div class="about-card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
           <div>
             <h4>Core Electrical</h4>
-            <p>Power Systems · Electrical Machines · Circuit Analysis · Fault Detection</p>
+            <p>Power Systems · Electrical Machines · Circuit Analysis</p>
           </div>
         </div>
         <div class="about-card">
-          <div class="about-card-icon">💻</div>
+          <div class="about-card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
           <div>
             <h4>Software Engineering</h4>
-            <p>Java · Data Structures & Algorithms · Object-Oriented Design · Problem Solving</p>
-          </div>
-        </div>
-        <div class="about-card">
-          <div class="about-card-icon">🎓</div>
-          <div>
-            <h4>Education</h4>
-            <p>B.E. Electrical & Electronics Engineering · 3rd Year · Currently Pursuing</p>
-          </div>
-        </div>
-        <div class="about-card">
-          <div class="about-card-icon">🎯</div>
-          <div>
-            <h4>Career Goal</h4>
-            <p>Seeking internships and full-time roles in Core EEE or Software (Java/DSA) domains</p>
+            <p>Java · Data Structures & Algorithms · OOP</p>
           </div>
         </div>
       </div>
@@ -666,11 +618,14 @@
 <section id="skills">
   <div class="container">
     <div class="section-tag reveal">Technical Arsenal</div>
-    <h2 class="reveal">Skills &amp; <span style="color:var(--blue-bright)">Expertise</span></h2>
+    <h2 class="reveal delay-1">Skills &amp; <span style="color:var(--accent-primary)">Expertise</span></h2>
     <div class="skills-grid">
 
-      <div class="skill-category reveal">
-        <h3>⚡ Core Electrical</h3>
+      <div class="skill-category reveal delay-1">
+        <div class="skill-category-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-5.5a2.5 2.5 0 0 1-5-0V6a2 2 0 0 0-4 0v12a2 2 0 0 0 4 0v-4.5a2.5 2.5 0 0 1 5-0H18a2 2 0 0 0 4 0V6a2 2 0 0 0-4 0v4z"/></svg>
+        </div>
+        <h3>Core Electrical</h3>
         <div style="margin-bottom:1.5rem">
           <div class="skill-bar-item">
             <div class="skill-bar-label"><span>Circuit Theory & Analysis</span><span>85%</span></div>
@@ -684,64 +639,59 @@
             <div class="skill-bar-label"><span>Electrical Machines</span><span>78%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" data-w="78"></div></div>
           </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-label"><span>Fault Analysis</span><span>72%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="72"></div></div>
-          </div>
         </div>
         <div class="skill-tags">
           <span class="skill-tag">AC/DC Circuits</span>
           <span class="skill-tag">Transformers</span>
-          <span class="skill-tag">Induction Motors</span>
-          <span class="skill-tag">Protection Relays</span>
-          <span class="skill-tag">Energy Metering</span>
+          <span class="skill-tag">Relays</span>
+          <span class="skill-tag">Fault Analysis</span>
         </div>
       </div>
 
-      <div class="skill-category reveal">
-        <h3>💻 Programming</h3>
+      <div class="skill-category reveal delay-2">
+        <div class="skill-category-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Programming</h3>
         <div style="margin-bottom:1.5rem">
           <div class="skill-bar-item">
-            <div class="skill-bar-label"><span>Java</span><span>82%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="82"></div></div>
+            <div class="skill-bar-label"><span>Java</span><span>85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="85"></div></div>
           </div>
           <div class="skill-bar-item">
-            <div class="skill-bar-label"><span>Data Structures</span><span>78%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="78"></div></div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-label"><span>Algorithms</span><span>75%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="75"></div></div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-label"><span>OOP Design</span><span>80%</span></div>
+            <div class="skill-bar-label"><span>Data Structures</span><span>80%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" data-w="80"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Algorithms</span><span>78%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="78"></div></div>
           </div>
         </div>
         <div class="skill-tags">
           <span class="skill-tag">Java</span>
-          <span class="skill-tag">OOP</span>
-          <span class="skill-tag">Arrays & LinkedList</span>
-          <span class="skill-tag">Trees & Graphs</span>
-          <span class="skill-tag">Sorting & Searching</span>
-          <span class="skill-tag">Recursion</span>
+          <span class="skill-tag">OOP Design</span>
+          <span class="skill-tag">Arrays/Graphs</span>
+          <span class="skill-tag">Problem Solving</span>
         </div>
       </div>
 
-      <div class="skill-category reveal">
-        <h3>🛠️ Tools &amp; Platforms</h3>
+      <div class="skill-category reveal delay-3">
+        <div class="skill-category-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Tools & Platforms</h3>
         <div style="margin-bottom:1.5rem">
           <div class="skill-bar-item">
             <div class="skill-bar-label"><span>MATLAB / Simulink</span><span>70%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" data-w="70"></div></div>
           </div>
           <div class="skill-bar-item">
-            <div class="skill-bar-label"><span>Git & GitHub</span><span>65%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="65"></div></div>
+            <div class="skill-bar-label"><span>VS Code / IntelliJ</span><span>85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="85"></div></div>
           </div>
           <div class="skill-bar-item">
-            <div class="skill-bar-label"><span>VS Code / IntelliJ</span><span>80%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="80"></div></div>
+            <div class="skill-bar-label"><span>Git & GitHub</span><span>75%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-w="75"></div></div>
           </div>
         </div>
         <div class="skill-tags">
@@ -749,9 +699,7 @@
           <span class="skill-tag">Git</span>
           <span class="skill-tag">GitHub</span>
           <span class="skill-tag">IntelliJ IDEA</span>
-          <span class="skill-tag">VS Code</span>
-          <span class="skill-tag">AutoCAD (Basic)</span>
-          <span class="skill-tag">Linux CLI</span>
+          <span class="skill-tag">VHDL (Learning)</span>
         </div>
       </div>
 
@@ -762,125 +710,93 @@
 <section id="projects">
   <div class="container">
     <div class="section-tag reveal">Portfolio</div>
-    <h2 class="reveal">Featured <span style="color:var(--blue-bright)">Projects</span></h2>
+    <h2 class="reveal delay-1">Featured <span style="color:var(--accent-primary)">Projects</span></h2>
 
-    <div class="projects-tabs reveal">
+    <div class="projects-tabs reveal delay-2">
       <button class="tab-btn active" onclick="filterProjects('all')">All Projects</button>
-      <button class="tab-btn" onclick="filterProjects('core')">⚡ Core / IoT Hardware</button>
+      <button class="tab-btn" onclick="filterProjects('core')">⚡ Core EEE / IoT</button>
       <button class="tab-btn" onclick="filterProjects('software')">💻 Software</button>
     </div>
 
     <div class="projects-grid">
-
-      <div class="project-card active" data-cat="core">
+      <div class="project-card reveal delay-1 active" data-cat="core">
         <span class="project-type type-core">Core EEE / IoT</span>
-        <h3>Smart IoT Energy Meter with Remote Monitoring</h3>
-        <p>Engineered a microcontroller-based smart energy meter that measures real-time power consumption, detects anomalies, and transmits data wirelessly to a cloud dashboard. Implemented UART-based sensor communication and alert logic.</p>
-        <div class="project-impact"><strong>Impact:</strong> Demonstrated 18% reduction in simulated energy wastage through automated load shedding alerts.</div>
+        <h3>Smart IoT Energy Meter</h3>
+        <p>Engineered a microcontroller-based smart energy meter that measures real-time power consumption, detects anomalies, and transmits data wirelessly to a cloud dashboard.</p>
         <div class="project-tech">
-          <span class="tech-tag">Circuit Design</span>
           <span class="tech-tag">Embedded C</span>
           <span class="tech-tag">IoT Sensors</span>
-          <span class="tech-tag">UART Protocol</span>
-          <span class="tech-tag">Power Electronics</span>
+          <span class="tech-tag">UART</span>
         </div>
         <div class="project-links">
           <a href="https://github.com/12jameer" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-            View on GitHub
+            Source Code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
       </div>
 
-      <div class="project-card active" data-cat="core">
+      <div class="project-card reveal delay-2 active" data-cat="core">
         <span class="project-type type-core">Core EEE / IoT</span>
-        <h3>LoRaLERT: Emergency Communication Device</h3>
-        <p>Developed a long-range, off-grid communication system using LoRa technology designed for disaster management and remote areas. Built as a startup pitch for the Niral Thiruvila 3.0 competition, providing critical alerts without cellular reliance.</p>
-        <div class="project-impact"><strong>Impact:</strong> Enables reliable messaging over several kilometers, ensuring continuous connectivity during network outages.</div>
+        <h3>LoRaLERT: Emergency Comm Device</h3>
+        <p>Developed a long-range, off-grid communication system using LoRa technology designed for disaster management. Built as a pitch for the Niral Thiruvila 3.0 competition.</p>
         <div class="project-tech">
           <span class="tech-tag">LoRaWAN</span>
           <span class="tech-tag">Microcontroller</span>
           <span class="tech-tag">Embedded C</span>
-          <span class="tech-tag">Circuit Design</span>
         </div>
         <div class="project-links">
           <a href="https://github.com/12jameer" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-            View on GitHub
+            Source Code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
       </div>
 
-      <div class="project-card active" data-cat="core">
+      <div class="project-card reveal delay-3 active" data-cat="core">
         <span class="project-type type-core">Core EEE / IoT</span>
         <h3>IoT-Based Smart Medicine Box</h3>
-        <p>Engineered an automated medication dispenser and tracking system for patients. Integrates programmable alarms, sensor-based pill detection, and Wi-Fi connectivity to send real-time alerts to caretakers' mobile devices if doses are missed.</p>
-        <div class="project-impact"><strong>Impact:</strong> Improves patient medication adherence and provides remote monitoring capabilities for healthcare providers and family.</div>
+        <p>Engineered an automated medication dispenser with programmable alarms, sensor-based pill detection, and Wi-Fi connectivity to send real-time alerts to caretakers.</p>
         <div class="project-tech">
-          <span class="tech-tag">IoT</span>
-          <span class="tech-tag">ESP8266/NodeMCU</span>
+          <span class="tech-tag">ESP8266</span>
           <span class="tech-tag">Sensors</span>
           <span class="tech-tag">C++</span>
         </div>
         <div class="project-links">
           <a href="https://github.com/12jameer" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-            View on GitHub
+            Source Code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
       </div>
 
-      <div class="project-card active" data-cat="core">
+      <div class="project-card reveal delay-1 active" data-cat="core">
         <span class="project-type type-core">Core EEE / Hardware</span>
-        <h3>Smart Water Quality & Pathogen Analyzer</h3>
-        <p>Designed a testing device equipped with specialized sensors to evaluate water safety. It measures chlorine concentrations and detects the presence of harmful bacteria and other microorganisms, outputting data to a digital display.</p>
-        <div class="project-impact"><strong>Impact:</strong> Provides a rapid, portable, and cost-effective solution for preventing waterborne diseases in communities.</div>
+        <h3>Smart Pathogen Analyzer</h3>
+        <p>Designed a testing device equipped with optical sensors to evaluate water safety by measuring chlorine and detecting the presence of harmful bacteria.</p>
         <div class="project-tech">
           <span class="tech-tag">Optical Sensors</span>
-          <span class="tech-tag">Microcontroller</span>
           <span class="tech-tag">Signal Processing</span>
-          <span class="tech-tag">Embedded C</span>
         </div>
         <div class="project-links">
           <a href="https://github.com/12jameer" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-            View on GitHub
+            Source Code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
       </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="resume">
-  <div class="container">
-    <div class="resume-box reveal">
-      <span class="resume-icon">📄</span>
-      <h2>Download <span style="color:var(--blue-bright)">Resume</span></h2>
-      <p>A complete overview of my academic background, technical skills, projects, and achievements — ready for recruiters and hiring managers.</p>
-      <div class="resume-meta">
-        <div class="resume-meta-item">
-          <div class="meta-val">B.E. EEE</div>
-          <div class="meta-key">Degree</div>
+      
+      <div class="project-card reveal delay-2 active" data-cat="software">
+        <span class="project-type type-software">Software</span>
+        <h3>Graph-Based Route Optimizer</h3>
+        <p>Applied graph theory and Dijkstra's algorithm in Java to compute and visualize optimal routes for grid transmission networks, connecting EEE concepts with DSA.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Java</span>
+          <span class="tech-tag">Graph Algorithms</span>
+          <span class="tech-tag">DSA</span>
         </div>
-        <div class="resume-meta-item">
-          <div class="meta-val">3rd Year</div>
-          <div class="meta-key">Currently</div>
-        </div>
-        <div class="resume-meta-item">
-          <div class="meta-val">Dual</div>
-          <div class="meta-key">Domain Focus</div>
-        </div>
-        <div class="resume-meta-item">
-          <div class="meta-val">Open</div>
-          <div class="meta-key">to Opportunities</div>
+        <div class="project-links">
+          <a href="https://github.com/12jameer" target="_blank" class="project-link">
+            Source Code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
-      <a href="#" class="btn-primary" onclick="alert('Please upload your resume PDF and link it here.')">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download Resume (PDF)
-      </a>
     </div>
   </div>
 </section>
@@ -889,73 +805,66 @@
   <div class="container">
     <div class="section-tag reveal">Let's Connect</div>
     <div class="contact-grid">
-      <div class="contact-left reveal">
-        <h2>Open to <span style="color:var(--blue-bright)">Opportunities</span></h2>
-        <p>Whether you're a recruiter exploring candidates for core EEE roles, a software team looking for a Java developer, or a startup bridging both worlds — I'd love to hear from you. Let's build something impactful together.</p>
+      <div class="contact-left reveal delay-1">
+        <h2 style="margin-bottom:1rem">Open to <span style="color:var(--accent-primary)">Opportunities</span></h2>
+        <p>Whether you're a recruiter exploring candidates for core EEE roles or a software team looking for a Java developer — let's build something impactful together.</p>
+        
         <div class="contact-links">
           <a href="mailto:jameerahamed880@gmail.com" class="contact-link">
-            <div class="contact-link-icon">✉️</div>
+            <div class="contact-link-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2-2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
             <div>
               <div class="contact-link-label">Email</div>
               <div class="contact-link-text">jameerahamed880@gmail.com</div>
             </div>
           </a>
           <a href="https://www.linkedin.com/in/jameer-ahamed-s/" target="_blank" class="contact-link">
-            <div class="contact-link-icon">💼</div>
+            <div class="contact-link-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
             <div>
               <div class="contact-link-label">LinkedIn</div>
               <div class="contact-link-text">linkedin.com/in/jameer-ahamed-s/</div>
             </div>
           </a>
-          <a href="https://github.com/12jameer" target="_blank" class="contact-link">
-            <div class="contact-link-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-            </div>
-            <div>
-              <div class="contact-link-label">GitHub</div>
-              <div class="contact-link-text">github.com/12jameer</div>
-            </div>
-          </a>
+        </div>
+
+        <div class="coding-profiles">
+          <h4>Coding Profiles</h4>
+          <div class="coding-badges">
+            <a href="https://leetcode.com/u/12jameer/" target="_blank" class="coding-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.939 5.939 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.956-.207a1.384 1.384 0 0 0-.207-1.953l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+              LeetCode
+            </a>
+            <a href="https://www.hackerrank.com/profile/12jameer" target="_blank" class="coding-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 1 0 12 12A12.013 12.013 0 0 0 12 0zm5.18 16.59-1.91 1.95h-6.54l-1.91-1.95V7.41l1.9-1.95h6.55l1.91 1.95v9.18zm-2.82-4.59h-4.72V9.18h4.72v2.82z"/></svg>
+              HackerRank
+            </a>
+            <a href="https://github.com/12jameer" target="_blank" class="coding-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a>
+          </div>
         </div>
       </div>
 
-      <div class="reveal">
-        <form class="contact-form" onsubmit="handleFormSubmit(event)">
-          <div class="form-group">
-            <label>Your Name</label>
-            <input type="text" placeholder="Jane Smith" required>
-          </div>
-          <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" placeholder="jane@company.com" required>
-          </div>
-          <div class="form-group">
-            <label>Subject</label>
-            <input type="text" placeholder="Internship Opportunity / Collaboration">
-          </div>
-          <div class="form-group">
-            <label>Message</label>
-            <textarea placeholder="Tell me about the opportunity..."></textarea>
-          </div>
-          <button type="submit" class="form-submit">Send Message →</button>
-        </form>
-      </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>© 2024 Jameer Ahamed · Built with passion for engineering.</p>
   <div class="footer-logo">&lt;JA /&gt;</div>
-  <p style="color:var(--muted);font-size:0.78rem">Bridging Electrical Engineering &amp; Software Innovation</p>
+  <p>© 2024 Jameer Ahamed · EEE Student | Java Developer</p>
 </footer>
 
 <script>
-  // Cursor glow
-  const glow = document.getElementById('cursorGlow');
-  document.addEventListener('mousemove', e => {
-    glow.style.left = e.clientX + 'px';
-    glow.style.top = e.clientY + 'px';
+  // Navbar blur on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      nav.style.background = 'rgba(5, 5, 5, 0.95)';
+      nav.style.borderBottom = '1px solid var(--border-hover)';
+    } else {
+      nav.style.background = 'rgba(5, 5, 5, 0.85)';
+      nav.style.borderBottom = '1px solid var(--border)';
+    }
   });
 
   // Mobile menu
@@ -968,45 +877,48 @@
     document.getElementById('mobileMenu').classList.remove('open');
   }
 
-  // Scroll reveal
+  // Smoother Scroll Reveal with Observer
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
-        observer.unobserve(e.target);
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
   reveals.forEach(r => observer.observe(r));
 
-  // Skill bars
+  // Skill bars fill animation
   const barObserver = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
         e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
-          bar.style.width = bar.dataset.w + '%';
+          setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, 300);
         });
         barObserver.unobserve(e.target);
       }
     });
-  }, { threshold: 0.3 });
+  }, { threshold: 0.4 });
   document.querySelectorAll('.skill-category').forEach(c => barObserver.observe(c));
 
-  // Project filter
+  // Project tabs filter
   function filterProjects(cat) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     event.target.classList.add('active');
     document.querySelectorAll('.project-card').forEach(card => {
+      card.style.animation = 'none';
+      card.offsetHeight; /* trigger reflow */
       if (cat === 'all' || card.dataset.cat === cat) {
         card.classList.add('active');
+        card.style.animation = 'fadeIn 0.5s ease forwards';
       } else {
         card.classList.remove('active');
       }
     });
   }
 
-  // Project card mouse glow
+  // Project card mouse glow tracking
   document.querySelectorAll('.project-card').forEach(card => {
     card.addEventListener('mousemove', e => {
       const rect = card.getBoundingClientRect();
@@ -1014,27 +926,6 @@
       const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
       card.style.setProperty('--mx', x + '%');
       card.style.setProperty('--my', y + '%');
-    });
-  });
-
-  // Form submit
-  function handleFormSubmit(e) {
-    e.preventDefault();
-    const btn = e.target.querySelector('.form-submit');
-    btn.textContent = '✓ Message Sent!';
-    btn.style.background = '#10b981';
-    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; }, 3000);
-  }
-
-  // Active nav highlight
-  const sections = document.querySelectorAll('section[id]');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 120) current = s.id;
-    });
-    document.querySelectorAll('.nav-links a').forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--blue-bright)' : '';
     });
   });
 </script>
