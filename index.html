@@ -605,7 +605,7 @@
 
   <div class="hero-stats">
     <div class="stat">
-      <div class="stat-num">6+</div>
+      <div class="stat-num">4</div>
       <div class="stat-label">Projects Built</div>
     </div>
     <div class="stat">
@@ -766,14 +766,14 @@
 
     <div class="projects-tabs reveal">
       <button class="tab-btn active" onclick="filterProjects('all')">All Projects</button>
-      <button class="tab-btn" onclick="filterProjects('core')">⚡ Core EEE</button>
+      <button class="tab-btn" onclick="filterProjects('core')">⚡ Core / IoT Hardware</button>
       <button class="tab-btn" onclick="filterProjects('software')">💻 Software</button>
     </div>
 
     <div class="projects-grid">
 
       <div class="project-card active" data-cat="core">
-        <span class="project-type type-core">Core EEE</span>
+        <span class="project-type type-core">Core EEE / IoT</span>
         <h3>Smart IoT Energy Meter with Remote Monitoring</h3>
         <p>Engineered a microcontroller-based smart energy meter that measures real-time power consumption, detects anomalies, and transmits data wirelessly to a cloud dashboard. Implemented UART-based sensor communication and alert logic.</p>
         <div class="project-impact"><strong>Impact:</strong> Demonstrated 18% reduction in simulated energy wastage through automated load shedding alerts.</div>
@@ -793,16 +793,15 @@
       </div>
 
       <div class="project-card active" data-cat="core">
-        <span class="project-type type-core">Core EEE</span>
-        <h3>Automated Fault Detection System for Distribution Lines</h3>
-        <p>Designed a relay-based protection scheme to detect and classify line faults (LG, LL, LLL) in a simulated 11kV distribution network. Used MATLAB/Simulink to model fault conditions and validate protection coordination.</p>
-        <div class="project-impact"><strong>Impact:</strong> Achieved fault detection within 2 cycles, improving system reliability and reducing potential equipment damage.</div>
+        <span class="project-type type-core">Core EEE / IoT</span>
+        <h3>LoRaLERT: Emergency Communication Device</h3>
+        <p>Developed a long-range, off-grid communication system using LoRa technology designed for disaster management and remote areas. Built as a startup pitch for the Niral Thiruvila 3.0 competition, providing critical alerts without cellular reliance.</p>
+        <div class="project-impact"><strong>Impact:</strong> Enables reliable messaging over several kilometers, ensuring continuous connectivity during network outages.</div>
         <div class="project-tech">
-          <span class="tech-tag">MATLAB</span>
-          <span class="tech-tag">Simulink</span>
-          <span class="tech-tag">Protection Relays</span>
-          <span class="tech-tag">Power Systems</span>
-          <span class="tech-tag">Fault Analysis</span>
+          <span class="tech-tag">LoRaWAN</span>
+          <span class="tech-tag">Microcontroller</span>
+          <span class="tech-tag">Embedded C</span>
+          <span class="tech-tag">Circuit Design</span>
         </div>
         <div class="project-links">
           <a href="https://github.com/12jameer" target="_blank" class="project-link">
@@ -813,16 +812,15 @@
       </div>
 
       <div class="project-card active" data-cat="core">
-        <span class="project-type type-core">Core EEE</span>
-        <h3>Speed Control of DC Motor using PWM Technique</h3>
-        <p>Implemented closed-loop PWM-based speed control of a DC motor with real-time RPM feedback using an optical encoder. Designed the H-bridge driver circuit and tuned PID parameters to achieve stable speed regulation under variable load.</p>
-        <div class="project-impact"><strong>Impact:</strong> Achieved ±2% steady-state speed accuracy across load variations from 20% to 100% rated torque.</div>
+        <span class="project-type type-core">Core EEE / IoT</span>
+        <h3>IoT-Based Smart Medicine Box</h3>
+        <p>Engineered an automated medication dispenser and tracking system for patients. Integrates programmable alarms, sensor-based pill detection, and Wi-Fi connectivity to send real-time alerts to caretakers' mobile devices if doses are missed.</p>
+        <div class="project-impact"><strong>Impact:</strong> Improves patient medication adherence and provides remote monitoring capabilities for healthcare providers and family.</div>
         <div class="project-tech">
-          <span class="tech-tag">PWM Control</span>
-          <span class="tech-tag">H-Bridge Circuit</span>
-          <span class="tech-tag">PID Controller</span>
-          <span class="tech-tag">Electrical Machines</span>
-          <span class="tech-tag">Feedback Systems</span>
+          <span class="tech-tag">IoT</span>
+          <span class="tech-tag">ESP8266/NodeMCU</span>
+          <span class="tech-tag">Sensors</span>
+          <span class="tech-tag">C++</span>
         </div>
         <div class="project-links">
           <a href="https://github.com/12jameer" target="_blank" class="project-link">
@@ -832,57 +830,16 @@
         </div>
       </div>
 
-      <div class="project-card active" data-cat="software">
-        <span class="project-type type-software">Software</span>
-        <h3>Graph-Based Shortest Path Visualizer</h3>
-        <p>Built a Java application implementing Dijkstra's and BFS algorithms to compute and visualize shortest paths in weighted directed graphs. Features adjacency list representation, priority queue optimization, and step-by-step traversal output.</p>
-        <div class="project-impact"><strong>Impact:</strong> Reduced graph traversal time by 40% vs naive BFS through heap-optimized Dijkstra's implementation on 1000-node graphs.</div>
+      <div class="project-card active" data-cat="core">
+        <span class="project-type type-core">Core EEE / Hardware</span>
+        <h3>Smart Water Quality & Pathogen Analyzer</h3>
+        <p>Designed a testing device equipped with specialized sensors to evaluate water safety. It measures chlorine concentrations and detects the presence of harmful bacteria and other microorganisms, outputting data to a digital display.</p>
+        <div class="project-impact"><strong>Impact:</strong> Provides a rapid, portable, and cost-effective solution for preventing waterborne diseases in communities.</div>
         <div class="project-tech">
-          <span class="tech-tag">Java</span>
-          <span class="tech-tag">Graph Algorithms</span>
-          <span class="tech-tag">Priority Queue</span>
-          <span class="tech-tag">Dijkstra's</span>
-          <span class="tech-tag">Data Structures</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/12jameer" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-        </div>
-      </div>
-
-      <div class="project-card active" data-cat="software">
-        <span class="project-type type-software">Software</span>
-        <h3>Student Record Management System (Java OOP)</h3>
-        <p>Developed a full-featured record management application in Java using OOP principles — encapsulation, inheritance, and polymorphism. Implements a custom linked list, binary search tree for fast lookup, and file I/O for persistent storage.</p>
-        <div class="project-impact"><strong>Impact:</strong> Supports O(log n) search across 10,000+ records using BST indexing — 12× faster than linear search baseline.</div>
-        <div class="project-tech">
-          <span class="tech-tag">Java</span>
-          <span class="tech-tag">OOP</span>
-          <span class="tech-tag">LinkedList</span>
-          <span class="tech-tag">Binary Search Tree</span>
-          <span class="tech-tag">File I/O</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/12jameer" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-        </div>
-      </div>
-
-      <div class="project-card active" data-cat="software">
-        <span class="project-type type-software">Software</span>
-        <h3>Power Grid Route Optimizer (DSA Application)</h3>
-        <p>Applied graph theory to model a city's power grid as a weighted graph and solved the Minimum Spanning Tree (Prim's & Kruskal's) to find the optimal transmission network layout — directly connecting my EEE knowledge with DSA.</p>
-        <div class="project-impact"><strong>Impact:</strong> Computed optimal cable routes for a 50-node grid model, yielding 23% reduction in simulated transmission infrastructure cost.</div>
-        <div class="project-tech">
-          <span class="tech-tag">Java</span>
-          <span class="tech-tag">Prim's Algorithm</span>
-          <span class="tech-tag">Kruskal's MST</span>
-          <span class="tech-tag">Union-Find</span>
-          <span class="tech-tag">Power Systems</span>
+          <span class="tech-tag">Optical Sensors</span>
+          <span class="tech-tag">Microcontroller</span>
+          <span class="tech-tag">Signal Processing</span>
+          <span class="tech-tag">Embedded C</span>
         </div>
         <div class="project-links">
           <a href="https://github.com/12jameer" target="_blank" class="project-link">
